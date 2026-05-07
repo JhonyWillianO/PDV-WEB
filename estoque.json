@@ -1,0 +1,12 @@
+[
+  {"id": 1, "codigo": "001", "nome": "X-Burger", "estoque": 15},
+  {"id": 2, "codigo": "002", "nome": "X-Salada", "estoque": 10},
+  {"id": 3, "codigo": "003", "nome": "X-Bacon", "estoque": 8},
+  {"id": 4, "codigo": "004", "nome": "X-Tudo", "estoque": 5},
+  {"id": 5, "codigo": "005", "nome": "Refrigerante Lata", "estoque": 30},
+  {"id": 6, "codigo": "006", "nome": "Suco Natural", "estoque": 20},
+  {"id": 7, "codigo": "007", "nome": "Água Mineral", "estoque": 25},
+  {"id": 8, "codigo": "008", "nome": "Sorvete", "estoque": 12},
+  {"id": 9, "codigo": "009", "nome": "Brownie", "estoque": 10},
+  {"id": 10, "codigo": "010", "nome": "Milk Shake", "estoque": 8}
+]

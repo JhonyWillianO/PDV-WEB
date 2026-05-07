@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestão - Lanchonete Espaço Jasmim</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  
+<style>
+[data-panel="funcionarios"],
+#painel-funcionarios,
+#modal-funcionario,
+    display:none !important;
+}
+</style>
+
+</head>
+  <body>
+    <div class="container gestao-container">
+      <!-- Cabeçalho -->
+      <header class="header">
+        <div class="logo">
+          <h1><i class="fas fa-cog"></i> Gestão - Espaço Jasmim</h1>
+          <div id="data-hora"></div>
+        </div>
+        <div class="nav-menu">
+          <a href="index.html" class="nav-btn">
+            <i class="fas fa-arrow-left"></i> Voltar ao PDV
+          </a>
+          <button id="salvar-tudo" class="nav-btn">
+            <i class="fas fa-save"></i> Salvar Tudo
+          </button>
+        </div>
+      </header>
+
+      <div class="gestao-content">
+        <!-- Menu lateral -->
+        <div class="gestao-menu">
+          <button class="menu-btn active" data-panel="produtos">
+            <i class="fas fa-box"></i> Produtos
+          </button>
+<button class="menu-btn" data-panel="categorias">
+            <i class="fas fa-tags"></i> Categorias
+          </button>
+          <button class="menu-btn" data-panel="vendas">
+            <i class="fas fa-shopping-cart"></i> Vendas
+          </button>
+          <button class="menu-btn" data-panel="config">
+            <i class="fas fa-sliders-h"></i> Configurações
+          </button>
+        </div>
+
+        <!-- Painéis de conteúdo -->
+        <div class="gestao-painel">
+          <!-- Painel de Produtos -->
+          <div id="painel-produtos" class="painel-conteudo active">
+            <div class="painel-header">
+              <h2><i class="fas fa-box"></i> Gerenciar Produtos</h2>
+              <button id="novo-produto" class="btn-acao finalizar">
+                <i class="fas fa-plus"></i> Novo Produto
+              </button>
+            </div>
+
+            <div class="produtos-listagem">
+              <table class="tabela-produtos">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Nome</th>
+                    <th>Categoria</th>
+                    <th>Preço (R$)</th>
+                    <th>Estoque</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-produtos">
+                  <!-- Produtos serão carregados aqui -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Painel de Categorias -->
+          <div id="painel-categorias" class="painel-conteudo">
+            <div class="painel-header">
+              <h2><i class="fas fa-tags"></i> Categorias</h2>
+              <button id="nova-categoria" class="btn-acao finalizar">
+                <i class="fas fa-plus"></i> Nova Categoria
+              </button>
+            </div>
+
+            <div class="categorias-listagem">
+              <div class="categorias-grid">
+                <!-- Categorias serão carregadas aqui -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel de Vendas -->
+<div id="painel-vendas" class="painel-conteudo">
+    <div class="painel-header">
+        <h2><i class="fas fa-shopping-cart"></i> Histórico de Vendas</h2>
+        <div class="filtros-vendas">
+    <select id="filtro-periodo">
+        <option value="hoje">Hoje</option>
+        <option value="ontem">Ontem</option>
+        <option value="semana">Esta Semana</option>
+        <option value="mes">Este Mês</option>
+        <option value="todos" selected>Todos</option>
+    </select>
+
+     <button id="imprimir-relatorio" class="btn-acao finalizar" onclick="window.imprimirRelatorioCompleto()">
+    <i class="fas fa-print"></i>
+</button>
+    
+    <button id="limpar-vendas" class="btn-acao cancelar" title="Limpar vendas antigas">
+        <i class="fas fa-broom"></i></button>
+    
+    <button id="config-limpeza" class="btn-acao" title="Configurar limpeza automática">
+        <i class="fas fa-cog"></i>
+    </button>
+</div>
+    </div>
+    
+    <div class="vendas-stats">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-label">Total de Vendas</span>
+                <span class="stat-value" id="total-vendas-count">0</span>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-label">Faturamento Total</span>
+                <span class="stat-value" id="total-faturamento">R$ 0,00</span>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-label">Vendas este Mês</span>
+                <span class="stat-value" id="vendas-mes-count">0</span>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-database"></i>
+            </div>
+            <div class="stat-info">
+                <span class="stat-label">Armazenamento</span>
+                <span class="stat-value" id="tamanho-vendas">0 KB</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="vendas-listagem">
+        <table class="tabela-vendas">
+            <thead>
+                <tr>
+                    <th>Data/Hora</th>
+                    <th>Nº Venda</th>
+                    <th>Itens</th>
+                    <th>Valor Total</th>
+                    <th>Pagamento</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista-vendas">
+                <!-- Vendas serão carregadas aqui -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+         <!-- Painel de Configurações -->
+<div id="painel-config" class="painel-conteudo">
+    <div class="painel-header">
+        <h2><i class="fas fa-sliders-h"></i> Configurações da Lanchonete</h2>
+    </div>
+    
+    <div class="config-form">
+        <div class="form-group">
+            <label for="nome-lanchonete">Nome da Lanchonete *</label>
+            <input type="text" id="nome-lanchonete" value="Lanchonete Espaço Jasmim" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="cnpj-lanchonete">CNPJ *</label>
+            <input type="text" id="cnpj-lanchonete" value="12.345.678/0001-99" required placeholder="00.000.000/0000-00">
+        </div>
+        
+        <div class="form-group">
+            <label for="endereco-lanchonete">Endereço *</label>
+            <input type="text" id="endereco-lanchonete" value="Rua Principal, 123 - Centro" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="telefone-lanchonete">Telefone *</label>
+            <input type="tel" id="telefone-lanchonete" value="(11) 9999-9999" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email-lanchonete">E-mail</label>
+            <input type="email" id="email-lanchonete" value="contato@lanchoneteespacojasmim.com">
+        </div>
+        
+        <div class="form-group">
+            <label for="taxa-cartao">Taxa do Cartão (%)</label>
+            <input type="number" id="taxa-cartao" value="2.5" step="0.1" min="0" max="10">
+        </div>
+        
+        <div class="form-group">
+            <label for="imprimir-auto">Imprimir Nota Automaticamente</label>
+            <select id="imprimir-auto">
+                <option value="sim">Sim</option>
+                <option value="nao" selected>Não</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="horario-funcionamento">Horário de Funcionamento</label>
+            <input type="text" id="horario-funcionamento" value="Segunda a Sábado: 10h às 22h | Domingo: 11h às 20h">
+        </div>
+        
+        <div class="form-group">
+            <label for="mensagem-nota">Mensagem na Nota Fiscal</label>
+            <textarea id="mensagem-nota" rows="3">Obrigado pela preferência! Volte sempre!</textarea>
+        </div>
+        
+        <button id="salvar-config" class="btn-acao finalizar">
+            <i class="fas fa-save"></i> Salvar Configurações
+        </button>
+    </div>
+</div>
+
+      
+<!-- Modal para Novo/Editar Produto -->
+      <div id="modal-produto" class="modal hidden">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="modal-produto-titulo">Novo Produto</h2>
+            <button class="close-modal">&times;</button>
+          </div>
+          <div class="modal-body">
+            <form id="form-produto">
+              <div class="form-group">
+                <label for="produto-codigo">Código *</label>
+                <input type="text" id="produto-codigo" required />
+              </div>
+
+              <div class="form-group">
+                <label for="produto-nome">Nome do Produto *</label>
+                <input type="text" id="produto-nome" required />
+              </div>
+
+              <div class="form-group">
+                <label for="produto-categoria">Categoria *</label>
+                <select id="produto-categoria" required>
+                  <option value="lanches">Lanches</option>
+                  <option value="bebidas">Bebidas</option>
+                  <option value="sobremesas">Sobremesas</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="produto-preco">Preço (R$) *</label>
+                <input
+                  type="number"
+                  id="produto-preco"
+                  step="0.01"
+                  min="0"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="produto-estoque">Estoque Inicial</label>
+                <input type="number" id="produto-estoque" min="0" value="0" />
+              </div>
+
+              <div class="form-group">
+                <label for="produto-descricao">Descrição</label>
+                <textarea id="produto-descricao" rows="3"></textarea>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button id="btn-salvar-produto" class="btn-acao finalizar">
+              Salvar Produto
+            </button>
+            <button id="btn-cancelar-produto" class="btn-acao cancelar">
+              Cancelar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+<!-- Modal para Nova/Editar Categoria -->
+<div id="modal-categoria" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modal-categoria-titulo">Nova Categoria</h2>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="form-categoria">
+                <div class="form-group">
+                    <label for="categoria-nome">Nome da Categoria *</label>
+                    <input type="text" id="categoria-nome" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="categoria-id">ID da Categoria *</label>
+                    <input type="text" id="categoria-id" required placeholder="Será gerado automaticamente">
+                    <small>Identificador único (sem espaços, minúsculas)</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="categoria-descricao">Descrição</label>
+                    <textarea id="categoria-descricao" rows="3" placeholder="Descreva a categoria..."></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button id="btn-salvar-categoria" class="btn-acao finalizar">Salvar Categoria</button>
+            <button id="btn-cancelar-categoria" class="btn-acao cancelar">Cancelar</button>
+        </div>
+    </div>
+</div>
+<!-- salvar dados do cadastro-->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+
+    if (!usuario) return;
+
+    // Nome da lanchonete
+    const nomeLoja = document.getElementById("nome-lanchonete");
+    if(nomeLoja && usuario.comercio){
+        nomeLoja.value = usuario.comercio;
+    }
+
+    // CNPJ
+    const cnpj = document.getElementById("cnpj-lanchonete");
+    if(cnpj && usuario.cnpj){
+        cnpj.value = usuario.cnpj;
+    }
+
+    // Telefone
+    const telefone = document.getElementById("telefone-lanchonete");
+    if(telefone && usuario.telefone){
+        telefone.value = usuario.telefone;
+    }
+
+    // Gmail
+    const email = document.getElementById("email-lanchonete");
+    if(email && usuario.gmail){
+        email.value = usuario.gmail;
+    }
+});
+</script>
+
+<!-- Modal de Configuração de Limpeza -->
+<div id="modal-limpeza" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2><i class="fas fa-broom"></i> Configuração de Limpeza</h2>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="config-limpeza">
+                <div class="form-group-check">
+                    <input type="checkbox" id="limpar-automatico">
+                    <label for="limpar-automatico">
+                        <strong>Limpeza Automática</strong>
+                        <p class="info-text">Executar limpeza automaticamente ao abrir o sistema</p>
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dias-manter-vendas">Manter vendas dos últimos (dias):</label>
+                    <input type="number" id="dias-manter-vendas" min="1" max="365" value="90">
+                    <small>Vendas mais antigas serão automaticamente removidas (padrão: 90 dias = 3 meses)</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="limite-vendas">Limite máximo de vendas:</label>
+                    <input type="number" id="limite-vendas" min="100" max="10000" value="1000">
+                    <small>Máximo de vendas a manter no histórico (as mais antigas serão removidas primeiro)</small>
+                </div>
+                
+                <div class="form-group-check">
+                    <input type="checkbox" id="manter-backup" checked>
+                    <label for="manter-backup">
+                        <strong>Criar backup das vendas removidas</strong>
+                        <p class="info-text">Salva um backup das vendas antigas antes de removê-las</p>
+                    </label>
+                </div>
+                
+                <div class="info-box">
+                    <h4><i class="fas fa-info-circle"></i> Informações</h4>
+                    <p>• Limpeza automática é executada uma vez por dia ao abrir o sistema</p>
+                    <p>• Backups são mantidos por 30 dias</p>
+                    <p>• Você pode restaurar backups a qualquer momento</p>
+                    <p>• Vendas atuais: <span id="vendas-atuais-count">0</span></p>
+                    <p>• Tamanho aproximado: <span id="tamanho-atual">0 KB</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id="btn-salvar-limpeza" class="btn-acao finalizar">Salvar Configurações</button>
+            <button id="btn-cancelar-limpeza" class="btn-acao cancelar">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+    <!-- Adicione os scripts nesta ordem -->
+    <script src="js/init.js"></script>
+    <script src="js/sync.js"></script>
+    <script src="js/gestao.js"></script>
+  </body>
+</html>

@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro - PDV</title>
+
+<style>
+body{
+    background:#111827;
+    font-family:Arial;
+    color:white;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    background:#1f2937;
+    padding:30px;
+    border-radius:12px;
+}
+
+h1{
+    text-align:center;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    border:none;
+    border-radius:8px;
+    background:#3b82f6;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+#pagamento{
+    display:none;
+    margin-top:15px;
+    padding:15px;
+    border-radius:10px;
+    background:#111827;
+}
+
+a{
+    color:#60a5fa;
+    text-decoration:none;
+}
+</style>
+
+<style>
+[data-panel="funcionarios"],
+#painel-funcionarios,
+#modal-funcionario,
+    display:none !important;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Criar Conta</h1>
+
+    <input type="text" id="usuario" placeholder="Usuário">
+    <input type="password" id="senha" placeholder="Senha">
+    <input type="email" id="gmail" placeholder="Gmail">
+    <input type="text" id="comercio" placeholder="Nome do Comércio">
+    <input type="text" id="cnpj" placeholder="CNPJ (Opcional)">
+    <input type="text" id="telefone" placeholder="Telefone (Opcional)">
+
+    <select id="plano" onchange="mostrarPagamento()">
+        <option value="Free">Pacote Free</option>
+        <option value="Pago">Pacote Pago</option>
+    </select>
+
+    <div id="pagamento">
+        <h3>Pagamento</h3>
+
+        <select id="metodoPagamento">
+            <option>PIX</option>
+            <option>Cartão</option>
+            <option>Boleto</option>
+        </select>
+    </div>
+
+    <button onclick="registrar()">Cadastrar</button>
+
+    <div style="margin-top:15px;text-align:center;">
+        <a href="login.html">Voltar para Login</a>
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+
+<script>
+function mostrarPagamento(){
+    const plano = document.getElementById("plano").value;
+
+    document.getElementById("pagamento").style.display =
+        plano === "Pago" ? "block" : "none";
+}
+
+function registrar(){
+    const dados = {
+    usuario: document.getElementById("usuario").value,
+    senha: document.getElementById("senha").value,
+    gmail: document.getElementById("gmail").value,
+    comercio: document.getElementById("comercio").value,
+    cnpj: document.getElementById("cnpj").value,
+    telefone: document.getElementById("telefone").value,
+    plano: document.getElementById("plano").value,
+    pagamento: document.getElementById("metodoPagamento").value,
+    nivel: "funcionario"
+};
+
+localStorage.setItem("usuarioLogado", JSON.stringify(dados));
+
+    if(dados.usuario.length < 4){
+        alert("Usuário muito curto");
+        return;
+    }
+
+    if(dados.senha.length < 4){
+        alert("Senha muito curta");
+        return;
+    }
+
+    cadastrar(dados);
+}
+</script>
+
+</body>
+</html>

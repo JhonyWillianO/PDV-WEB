@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web-P.D.V</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script src="js/auth.js"></script>
+<script>
+verificarLogin();
+</script>
+
+
+<style>
+[data-panel="funcionarios"],
+#painel-funcionarios,
+#modal-funcionario,
+    display:none !important;
+}
+</style>
+
+
+<style>
+#abrir-caixa,
+#fechar-caixa,
+#status-caixa,
+.caixa-badge{
+    display:none !important;
+}
+</style>
+
+</head>
+<body>
+    <div class="container">
+     <!-- Cabeçalho -->
+
+<header class="header">
+
+    <div class="logo">
+        <h1 id="titulo-loja">
+            <i class="fa-solid fa-cart-shopping fa-bounce" style="color: rgb(255, 212, 59);"></i>
+            Minha Lanchonete
+        </h1>
+
+        <div id="data-hora"></div>
+    </div>
+
+    <div class="top-actions">
+
+        <div class="caixa-badge">
+            ● CAIXA ABERTO
+        </div>
+
+        <a href="gestao.html" class="gestao-link">
+            ⚙ Gestão
+        </a>
+
+        <button onclick="logout()" class="logout-btn">
+            Sair
+        </button>
+
+    </div>
+
+</header>
+
+
+        <div class="main-content">
+            <!-- Painel de produtos -->
+            <div class="produtos-section">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Digite o código ou nome do produto...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                    <div class="categorias">
+                        <button class="categoria-btn active" data-categoria="todos">Todos</button>
+                        <button class="categoria-btn" data-categoria="lanches">Lanches</button>
+                        <button class="categoria-btn" data-categoria="bebidas">Bebidas</button>
+                        <button class="categoria-btn" data-categoria="sobremesas">Sobremesas</button>
+                        <button class="categoria-btn" data-categoria="outros">Outros</button>
+                    </div>
+                </div>
+                
+                <div class="produtos-grid" id="produtos-container">
+                    <!-- Produtos serão carregados aqui via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Painel da venda atual -->
+            <div class="venda-section">
+                <div class="venda-header">
+                    <h2>Venda Atual</h2>
+                    <div class="venda-info">
+                        <span>Nº: <span id="numero-venda">001</span></span>
+                        <span>Itens: <span id="total-itens">0</span></span>
+                    </div>
+                </div>
+                
+                <div class="itens-venda" id="itens-venda">
+                    <!-- Itens da venda atual aparecerão aqui -->
+                    <div class="vazio">Nenhum produto adicionado</div>
+                </div>
+                
+                <div class="resumo-venda">
+                    <div class="resumo-item">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="resumo-item">
+                        <span>Desconto:</span>
+                        <span id="desconto">R$ 0,00</span>
+                    </div>
+                    <div class="resumo-item total">
+                        <span>Total:</span>
+                        <span id="total-venda">R$ 0,00</span>
+                    </div>
+                    
+                    <div class="formas-pagamento">
+                        <h3>Forma de Pagamento</h3>
+                        <div class="pagamento-botoes">
+                            <button class="pagamento-btn" data-forma="dinheiro">Dinheiro</button>
+                            <button class="pagamento-btn" data-forma="cartao">Cartão</button>
+                            <button class="pagamento-btn" data-forma="pix">PIX</button>
+                        </div>
+                        <div id="pagamento-detalhes" class="hidden">
+                            <div id="dinheiro-detalhes" class="pagamento-form hidden">
+                                <input type="number" id="valor-recebido" placeholder="Valor recebido" step="0.01">
+                                <div id="troco-info">Troco: R$ 0,00</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="acoes-venda">
+                        <button id="btn-cancelar" class="btn-acao cancelar">Cancelar Venda</button>
+                        <button id="btn-finalizar" class="btn-acao finalizar">Finalizar Venda</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Informações de atalhos -->
+<div class="atalhos-info">
+    <p>
+        <kbd>F1</kbd> Buscar Produto | 
+        <kbd>F2</kbd> Cancelar Venda | 
+        <kbd>F8</kbd> Abrir Gaveta | 
+        <kbd>ESC</kbd> Limpar Campo | 
+        <kbd>Enter</kbd> Adicionar/Confirmar
+    </p>
+</div>
+
+    <!-- Modal de impressão -->
+    <div id="modal-nota" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nota Fiscal</h2>
+                <button id="fechar-modal" class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="conteudo-nota">
+                <!-- Conteúdo da nota fiscal será inserido aqui -->
+            </div>
+            <div class="modal-footer">
+                <button id="btn-imprimir" class="btn-acao finalizar">Imprimir Nota</button>
+                <button id="btn-fechar-nota" class="btn-acao cancelar">Fechar</button>
+            </div>
+        </div>
+    </div>
+  <!-- Adicione os scripts nesta ordem -->
+<script src="js/init.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/main.js"></script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+    const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+
+    if(!usuario) return;
+
+    const titulo = document.getElementById("titulo-loja");
+
+    const chave = "config_lanchonete_" + usuario.usuario;
+
+    const dados = localStorage.getItem(chave);
+
+    if(dados){
+
+        const config = JSON.parse(dados);
+
+        if(config.nome && titulo){
+            titulo.innerHTML =
+            '<i class="fas fa-hamburger"></i> ' + config.nome;
+        }
+
+    } else if(usuario.comercio && titulo){
+
+        titulo.innerHTML =
+        '<i class="fas fa-hamburger"></i> ' + usuario.comercio;
+    }
+
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+
+    if(!usuario) return;
+
+    const titulo = document.getElementById("titulo-loja");
+
+    const chave = "config_lanchonete_" + usuario.usuario;
+
+    const config = localStorage.getItem(chave);
+
+    if(config){
+
+        const dados = JSON.parse(config);
+
+        if(dados.nome){
+            titulo.innerHTML =
+            '<i class="fas fa-hamburger"></i> ' + dados.nome;
+        }
+
+    } else if(usuario.comercio){
+
+        titulo.innerHTML =
+        '<i class="fas fa-hamburger"></i> ' + usuario.comercio;
+    }
+
+});
+</script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+
+    if(!usuario) return;
+
+    const titulo = document.getElementById("titulo-loja");
+
+    const chave = "config_lanchonete_" + usuario.usuario;
+
+    const config = localStorage.getItem(chave);
+
+    if(config){
+
+        const dados = JSON.parse(config);
+
+        if(dados.nome){
+            titulo.innerHTML =
+            '<i class="fa-solid fa-cart-shopping fa-bounce" style="color: rgb(255, 212, 59);"></i> ' + dados.nome;
+        }
+
+    } else if(usuario.comercio){
+
+        titulo.innerHTML =
+        '<i class="fa-solid fa-cart-shopping fa-bounce" style="color: rgb(255, 212, 59);"></i> ' + usuario.comercio;
+    }
+
+});
+</script>
+
+
+</body>
+</html>
